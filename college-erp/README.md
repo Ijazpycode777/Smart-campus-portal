@@ -49,7 +49,7 @@ npm install
 # 2. Copy the example env file and adjust if needed
 cp .env.example .env
 
-# 3. (Optional) Reset & seed the database with demo data
+# 3. (Optional) Reset & seed the database with the starter accounts
 npm run db:reset
 
 # 4. Start the server
@@ -58,7 +58,9 @@ npm start
 
 Open **http://localhost:3000/login** in your browser.
 
-### 🔑 Demo Credentials
+### 🔑 Starter Accounts
+
+The seed creates **1 admin, 1 teacher, and 1 student** so you can log in to each portal immediately. Everything else (attendance, exams, fees, notices, etc.) is left empty for the admin to build out from the UI.
 
 | Role | Username | Password |
 | --- | --- | --- |
@@ -66,7 +68,9 @@ Open **http://localhost:3000/login** in your browser.
 | 👨‍🏫 Teacher | `prof.sharma` | `teacher123` |
 | 🎓 Student | `aarav.sharma1` | `student123` |
 
-The seed creates **5 departments, 6 courses, 26 subjects, 6 teachers, 40 students**, plus realistic attendance, examinations, results, fee invoices, payments, timetables, notices, study materials and assignments.
+> ⚠️ **Change these immediately in production** — set `ADMIN_USERNAME` / `ADMIN_PASSWORD` env vars and have the admin reset the other two accounts' passwords from the UI.
+
+The seed also inserts reference data so admin dropdowns aren't empty: **5 departments, 6 courses, 18 subjects**, and one starter class (BTech-CSE Sem 1 — Section A) with the teacher and student enrolled.
 
 ---
 
@@ -79,7 +83,7 @@ college-erp/
 │   ├── db/
 │   │   ├── connection.js         # SQLite connection management
 │   │   ├── schema.js             # Full database schema (CREATE TABLE)
-│   │   ├── seed.js                # Realistic demo data seeder
+│   │   ├── seed.js                # Minimal starter-data seeder (1 admin + 1 teacher + 1 student)
 │   │   ├── migrate.js             # Run migrations only
 │   │   ├── reset.js               # Drop + recreate + seed
 │   │   └── seed-runner.js         # npm run db:seed entry
@@ -241,7 +245,7 @@ On Render's **free tier**, the filesystem is ephemeral — the SQLite database r
 - Attach a **Persistent Disk** at `/opt/data`
 - Set `DATABASE_PATH=/opt/data/college_erp.sqlite`
 
-The app auto-seeds demo data on first boot when no admin user is found, so it always starts in a usable state.
+The app auto-seeds the starter accounts on first boot when no admin user is found, so it always starts in a usable state.
 
 ---
 
@@ -269,7 +273,7 @@ All configuration is via environment variables (see `.env.example`):
 | --- | --- |
 | `npm start` | Start the production server |
 | `npm run db:migrate` | Create database tables only |
-| `npm run db:seed` | Seed demo data (idempotent for users) |
+| `npm run db:seed` | Seed starter accounts (1 admin + 1 teacher + 1 student) |
 | `npm run db:reset` | Drop DB file + recreate + seed |
 
 ---
@@ -301,7 +305,7 @@ npm start
 curl http://localhost:3000/health
 # → {"status":"ok","time":"..."}
 
-# Then open http://localhost:3000/login and log in with the demo credentials.
+# Then open http://localhost:3000/login and log in with a starter account.
 ```
 
 ---

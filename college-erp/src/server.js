@@ -176,9 +176,8 @@ const server = app.listen(PORT, '0.0.0.0', () => {
   console.log(`\n  College Management ERP running on port ${PORT}`);
   console.log(`  → http://localhost:${PORT}`);
   console.log(`  → Login at:  http://localhost:${PORT}/login`);
-  console.log(`  → Admin:     admin / admin123`);
-  console.log(`  → Teacher:   prof.sharma / teacher123`);
-  console.log(`  → Student:   aarav.sharma1 / student123\n`);
+  console.log(`  → Starter accounts (change in production!):`);
+  console.log(`    admin / admin123   ·   prof.sharma / teacher123   ·   aarav.sharma1 / student123\n`);
 });
 
 module.exports = { app, server };
